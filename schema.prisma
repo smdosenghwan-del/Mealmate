@@ -1,0 +1,43 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Favorite {
+  id             Int      @id @default(autoincrement())
+  recipeId       Int
+  title          String
+  image          String?
+  sourceUrl      String?
+  readyInMinutes Int?
+  createdAt      DateTime @default(now())
+}
+
+model MealPlan {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  mealType  MealType
+  recipeId  Int
+  title     String
+  image     String?
+  createdAt DateTime @default(now())
+}
+
+model ShoppingItem {
+  id        Int      @id @default(autoincrement())
+  name      String
+  quantity  String? 
+  checked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+}
